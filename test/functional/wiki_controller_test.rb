@@ -56,7 +56,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_comment_form
-    text = "{{comment_form}}"
+    text = +"{{comment_form}}"
     text << "\n"
     text << "{{comments}}"
     setContent(text)
@@ -95,7 +95,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_comments
-    text = "{{comments}}"
+    text = +"{{comments}}"
     setContent(text)
     comment = WikiExtensionsComment.new
     comment.wiki_page_id = @page.id
@@ -151,7 +151,7 @@ class WikiControllerTest < ActionController::TestCase
 
   def test_div
     @request.session[:user_id] = 1
-    text = "{{div_start_tag(foo)}}\n"
+    text = +"{{div_start_tag(foo)}}\n"
     text << "{{div_end_tag}}\n"
     text << "{{div_start_tag(var, hoge)}}\n"
     text << "{{div_end_tag}}\n"
@@ -162,7 +162,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_footnote
-    text = "{{fn(aaa,bbb)}}\n"
+    text = +"{{fn(aaa,bbb)}}\n"
     text << "{{fn(ccc,ddd)}}\n"
     text << "{{fnlist}}\n"
     setContent(text)
@@ -172,7 +172,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_new
-    text = "{{new(#{Time.zone.today})}}\n"
+    text = +"{{new(#{Time.zone.today})}}\n"
     text << "{{new(#{(Time.zone.today - 1)})}}\n"
     text << "{{new(#{(Time.zone.today - 2)})}}\n"
     text << "{{new(2009-03-01, 4)}}\n"
@@ -183,7 +183,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_project
-    text = "{{project(#{@project.name})}}\n"
+    text = +"{{project(#{@project.name})}}\n"
     text << "{{project(#{@project.id})}}\n"
     text << "{{project(#{@project.name}, hoge)}}\n"
     text << "{{project(#{@project.id}), bar}}\n"
@@ -197,7 +197,7 @@ class WikiControllerTest < ActionController::TestCase
     page = @wiki.find_or_new_page(@page_name)
     page.wiki_ext_tags << WikiExtensionsTag.find(1)
     page.save!
-    text = "{{tags}}\n"
+    text = +"{{tags}}\n"
     text << "{{tagcloud}}\n"
     text << "{{taglist}}\n"
     setContent(text)
@@ -237,7 +237,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_wiki
-    text = ""
+    text = +""
     text << "{{wiki(#{@project.name}, #{@page_name})}}\n"
     text << "{{wiki(#{@project.name}, #{@page_name}, foo)}}\n"
     text << "{{wiki(#{@project.id}, #{@page_name})}}\n"
@@ -294,7 +294,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_recent
-    text = ""
+    text = +""
     text << "{{recent}}\n"
     text << "{{recent(10)}}\n"
 
@@ -305,7 +305,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_lastupdated_by
-    text = ""
+    text = +""
     text << "{{lastupdated_by}}\n"
 
     setContent(text)
@@ -315,7 +315,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_lastupdated_at
-    text = ""
+    text = +""
     text << "{{lastupdated_at}}\n"
 
     setContent(text)
@@ -325,7 +325,7 @@ class WikiControllerTest < ActionController::TestCase
   end
 
   def test_iframe
-    text = ""
+    text = +""
     text << "{{iframe(http://google.com, 200, 400)}}\n"
     text << "{{iframe(http://google.com, 200, 400, no)}}\n"
 
@@ -338,7 +338,7 @@ class WikiControllerTest < ActionController::TestCase
   context "count" do
     should "success" do
       @request.session[:user_id] = 1
-      text = ""
+      text = +""
       text << "{{count}}\n"
 
       setContent(text)
@@ -362,7 +362,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "show_count" do
     should "success" do
-      text = ""
+      text = +""
       text << "{{show_count}}\n"
 
       setContent(text)
@@ -374,7 +374,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "popularity" do
     should "success if there is no count data" do
-      text = ""
+      text = +""
       text << "{{popularity}}\n"
 
       setContent(text)
@@ -384,7 +384,7 @@ class WikiControllerTest < ActionController::TestCase
     end
 
     should "success if there is count data" do
-      text = ""
+      text = +""
       text << "{{count}}\n"
       text << "{{popularity}}\n"
 
@@ -397,7 +397,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "vote" do
     should "success" do
-      text = ""
+      text = +""
       text << "{{vote(aaa)}}\n"
 
       setContent(text)
@@ -412,7 +412,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "show_vote" do
     should "success" do
-      text = ""
+      text = +""
       text << "{{show_vote(aaa)}}\n"
 
       setContent(text)
@@ -424,7 +424,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "twitter" do
     should "success" do
-      text = ""
+      text = +""
       text << "{{twitter(haru_iida)}}\n"
 
       setContent(text)
@@ -436,7 +436,7 @@ class WikiControllerTest < ActionController::TestCase
 
   context "taggedpages" do
     should "success" do
-      text = ""
+      text = +""
       text << "{{taggedpages(aaa)}}\n"
 
       setContent(text)
