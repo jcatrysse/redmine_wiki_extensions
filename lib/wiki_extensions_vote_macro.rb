@@ -32,7 +32,7 @@ module WikiExtensionsVoteMacro
       voteid = "wikiext-vote-#{rand(9999999)}"
       vote = WikiExtensionsVote.find_or_create(obj.class.name, obj.id, key)
 
-      o = '<span class="wikiext-vote">'
+      o = +'<span class="wikiext-vote">'
       url = url_for({ controller: "wiki_extensions", action: "vote",
           id: @project, target_class_name: obj.class.name, target_id: obj.id,
           key: key, url: @_request.url })
@@ -56,7 +56,7 @@ module WikiExtensionsVoteMacro
       key = args[0].strip
       vote = WikiExtensionsVote.find_or_create(obj.class.name, obj.id, key)
 
-      o = '<span class="wikiext-show-vote">'
+      o = +'<span class="wikiext-show-vote">'
       o << "#{vote.count}"
       o << "</span>"
       return o.html_safe

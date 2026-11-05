@@ -34,7 +34,7 @@ module WikiExtensionsFootnote
       data[:footnotes] << { "word" => word, "description" => description }
 
 
-      o = ""
+      o = +""
       o << h(word)
       o << ('<a href="#wiki_extensins_fn_' +"#{data[:footnotes].length}" + '" class="wiki_extensions_fn" title="' + h(description) + '" name="wiki_extensins_fn_src_' +"#{data[:footnotes].length}" + '">')
       o << "*#{data[:footnotes].length}"
@@ -50,7 +50,7 @@ module WikiExtensionsFootnote
       page = obj.page if obj
       data = page ? page.wiki_extension_data : (@wiki_extensions_footnote_data ||= {})
       return "" if data[:footnotes].blank? or data[:footnotes].empty?
-      o = '<div class="wiki_extensions_fnlist">'
+      o = +'<div class="wiki_extensions_fnlist">'
       o << "<hr/>\n"
       o << "<ul>"
       cnt = 0

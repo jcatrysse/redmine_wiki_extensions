@@ -29,7 +29,7 @@ module WikiExtensionsIframeMacro
       scrolling = args[3].strip if args.length > 3
       url = /([a-zA-Z0-9]+:\/\/[-a-zA-Z0-9\.\?\&=\+@:_~\#\%\/\;]+)/.match(args[0]).to_a[1]
       url = url.gsub(/\&#38;/, "&")
-      o = ""
+      o = +""
       o << ('<iframe src="' + url + '" style="border: 0" width="' + h(width) +
         '" height="' + h(height) + '" frameborder="0" scrolling="' + h(scrolling) + '"></iframe>')
 

@@ -60,7 +60,7 @@ module WikiExtensionsCountMacro
       max = 0
       max = args[0].to_i if args.length
 
-      o = ""
+      o = +""
       o << '<ol class="wikiext-popularity">'
       cnt = 0
       list.each { |value|

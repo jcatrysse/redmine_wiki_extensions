@@ -32,7 +32,7 @@ module WikiExtensionsRecentMacro
 
       pages = WikiPage.includes(:content).where([ " #{WikiPage.table_name}.wiki_id = ? and #{WikiContent.table_name}.updated_on > ?", page.wiki_id, Time.zone.today - days ])
                                   .order("#{WikiContent.table_name}.updated_on desc")
-      o = '<div class="wiki_extensions_recent">'
+      o = +'<div class="wiki_extensions_recent">'
       date = nil
       pages.each { |page|
         content = page.content

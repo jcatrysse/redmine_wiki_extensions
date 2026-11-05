@@ -38,7 +38,7 @@ module WikiExtensionsLastupdatedAtMacro
 
       return nil unless page
 
-      o = '<span class="wiki_extensions_lastupdated_at">'
+      o = +'<span class="wiki_extensions_lastupdated_at">'
       o << l(:label_updated_time, time_tag(page.updated_on))
       o << "</span>"
       o.html_safe

@@ -32,7 +32,7 @@ module WikiExtensionsNewMacro
       date = Date.parse(date_string)
       today = Time.zone.today
 
-      o = '<span class="wiki_ext_new_date">'
+      o = +'<span class="wiki_ext_new_date">'
       o << ("[" + format_date(date) + "]")
       if today - date < expire
         o << ('<span class="wiki_ext_new_mark">' + l(:label_wikiextensions_new))

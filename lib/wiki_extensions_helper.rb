@@ -18,7 +18,7 @@ module ActionView
       # page - is wiki_page object;
       # data - is wiki_extensions_data on this page
       def display_comments_tree(comments_tree, parent_id, page, data, k = 0)
-          ret = " "
+          ret = +" "
 
         if k != 0
           ret << '<ul class="list" onClick="Check();">'

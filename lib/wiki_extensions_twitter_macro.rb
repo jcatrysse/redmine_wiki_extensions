@@ -24,7 +24,7 @@ module WikiExtensionsTwitterMacro
     macro :twitter do |_obj, args|
       return nil if args.length < 1
       user_name = args[0].strip
-      o = ""
+      o = +""
       o << link_to(h("@#{user_name}"), "http://www.twitter.com/#{user_name}")
       return o.html_safe
     end

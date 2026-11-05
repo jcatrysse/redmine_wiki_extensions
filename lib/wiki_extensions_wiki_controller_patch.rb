@@ -64,7 +64,7 @@ module WikiExtensionsWikiControllerPatch
     return if @page.title == "Header" || @page.title == "Footer"
     header = @wiki.find_page("Header")
     return unless header
-    text = "\n"
+    text = +"\n"
     text << '<div id="wiki_extentions_header">'
     text << "\n\n"
     text << header.content.text
