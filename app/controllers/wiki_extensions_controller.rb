@@ -130,21 +130,37 @@ class WikiExtensionsController < ApplicationController
     render plain: stylesheet.content.text, content_type: "text/css"
   end
 
-  # Serves an emoticon PNG from the plugin's assets directory.
+  # Serves an emoticon PNG from the plugin's assets directory. Only a regular
+  # file that resolves inside that directory is served, anything else is 404.
   def emoticon
-    icon_name = params[:icon_name]
+    icon_name = params[:icon_name].to_s
     icon_name += ".#{params[:format]}" if params[:format].present?
-    directory = File.expand_path(File.dirname(__FILE__) + "/../../assets/images/")
-    icon_path = File.join(directory, icon_name)
-    # icon_pathが示すPNGファイルのバイナリデータをクライアントに返す
-    if File.exist?(icon_path)
-      send_file icon_path, type: "image/png", disposition: "inline"
-    else
-      render_404
-    end
+    icon_path = emoticon_file(icon_name)
+    return render_404 unless icon_path
+
+    send_file icon_path, type: "image/png", disposition: "inline"
   end
 
   private
+
+  # Directory that holds the emoticon images.
+  def emoticon_directory
+    File.expand_path("../../assets/images", __dir__)
+  end
+
+  # Returns the real path of the named file when it is a plain file name of a
+  # regular file inside {#emoticon_directory}, or nil.
+  def emoticon_file(icon_name)
+    return nil unless icon_name.match?(/\A[\w\-]+(\.[\w\-]+)*\z/)
+
+    directory = File.realpath(emoticon_directory)
+    path = File.realpath(File.join(directory, icon_name))
+    return nil unless path.start_with?(directory + File::SEPARATOR) && File.file?(path)
+
+    path
+  rescue SystemCallError, ArgumentError
+    nil
+  end
 
   def find_project
     # @project variable must be set before calling the authorize filter
