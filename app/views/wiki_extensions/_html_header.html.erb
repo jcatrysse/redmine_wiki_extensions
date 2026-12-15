@@ -24,7 +24,7 @@
   -%>
 
   <% if style_sheet&.visible? -%>
-    <%=  stylesheet_link_tag(url_for(controller: 'wiki_extensions', action: 'stylesheet', id: @project, only_path: true)) %>
+    <%=  stylesheet_link_tag(url_for(controller: '/wiki_extensions', action: 'stylesheet', id: project, only_path: true)) %>
   <% end -%>
 
 
