@@ -117,4 +117,46 @@ class WikiExtensionsControllerTest < ActionController::TestCase
       assert_response :success
     end
   end
+
+  def test_emoticon_serves_a_real_icon
+    get :emoticon, params: { icon_name: "smile", format: "png" }
+    assert_response :success
+    assert_equal "image/png", response.media_type
+  end
+
+  def test_emoticon_refuses_names_outside_its_directory
+    [
+      { icon_name: "../../init", format: "rb" },
+      { icon_name: "../../init.rb" },
+      { icon_name: "..", format: "" },
+      { icon_name: "." },
+      { icon_name: "" },
+      { icon_name: File.expand_path("../../init.rb", __dir__) },
+      { icon_name: "/etc/passwd" },
+      { icon_name: "..\\..\\init.rb" },
+      { icon_name: "smile.png\0" },
+      { icon_name: "smile", format: "png/../../../init.rb" },
+      { icon_name: "smile", format: "png\0" },
+      { icon_name: "../images/smile", format: "png" }
+    ].each do |params|
+      get :emoticon, params: params
+      assert_response 404, "#{params.inspect} must not be served"
+    end
+  end
+
+  def test_emoticon_does_not_follow_a_symlink_out_of_its_directory
+    Dir.mktmpdir do |tmp|
+      images = File.join(tmp, "images")
+      Dir.mkdir(images)
+      File.write(File.join(tmp, "secret.txt"), "secret")
+      File.symlink(File.join(tmp, "secret.txt"), File.join(images, "evil.png"))
+      Dir.mkdir(File.join(images, "sub"))
+      @controller.stubs(:emoticon_directory).returns(images)
+
+      get :emoticon, params: { icon_name: "evil", format: "png" }
+      assert_response 404
+      get :emoticon, params: { icon_name: "sub" }
+      assert_response 404
+    end
+  end
 end
