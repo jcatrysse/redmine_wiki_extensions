@@ -115,18 +115,13 @@ class WikiExtensionsController < ApplicationController
     render plain: " #{vote.count}"
   end
 
-  # Serves the wiki page named "StyleSheet" as CSS content.
+  # Serves the wiki page named "StyleSheet" as CSS content. A project without
+  # the plugin or a wiki, a missing page and a page the user may not see all
+  # answer the same 404, so the response does not tell them apart.
   def stylesheet
-    stylesheet = WikiPage.find_by(wiki_id: @project.wiki.id, title: "StyleSheet")
-    unless stylesheet
-      render_404
-      return
-    end
+    stylesheet = @project.wiki&.find_page("StyleSheet") if WikiExtensionsUtil.is_enabled?(@project)
+    return render_404 unless stylesheet&.visible?
 
-    unless stylesheet.visible?
-      render_403
-      return
-    end
     render plain: stylesheet.content.text, content_type: "text/css"
   end
 

@@ -35,10 +35,10 @@ await t.shot('header-page', 'The Header page itself is shown without header or f
 
 // the private project's StyleSheet stays private
 await t.login('outsider');
-await t.go('/projects/e2e-private/wiki_extensions/stylesheet.css', { status: 403 });
-await t.shot('outsider-stylesheet', 'outsider: the StyleSheet of the private project is refused (403); anonymous gets 403 too');
+await t.go('/projects/e2e-private/wiki_extensions/stylesheet.css', { status: 404 });
+await t.shot('outsider-stylesheet', 'outsider: the StyleSheet of the private project is not found (404, same as a missing page); anonymous gets 404 too');
 await t.anonymous();
-await t.go('/projects/e2e-private/wiki_extensions/stylesheet.css', { status: 403 });
+await t.go('/projects/e2e-private/wiki_extensions/stylesheet.css', { status: 404 });
 r = await t.page.request.get(`${t.BASE}/wiki_extentions/emoticon/smile.png`);
 assert.equal(r.status(), 200);
 assert.equal(r.headers()['content-type'], 'image/png');
