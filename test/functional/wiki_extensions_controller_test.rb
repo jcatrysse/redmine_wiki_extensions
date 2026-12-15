@@ -97,7 +97,7 @@ class WikiExtensionsControllerTest < ActionController::TestCase
     @project.is_public = false
     @project.save!
     get :stylesheet, :params => { :id => 1 }
-    assert_response 403
+    assert_response 404
 
     @request.session[:user_id] = 1
     get :stylesheet, :params => { :id => 1 }

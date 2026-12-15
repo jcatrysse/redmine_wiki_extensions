@@ -23,8 +23,8 @@
   baseurl = Redmine::Utils.relative_url_root
   -%>
 
-  <% if style_sheet -%>
-    <%=  stylesheet_link_tag( wiki_extensions_stylesheet_path(@project)) %>
+  <% if style_sheet&.visible? -%>
+    <%=  stylesheet_link_tag(url_for(controller: 'wiki_extensions', action: 'stylesheet', id: @project, only_path: true)) %>
   <% end -%>
 
 
