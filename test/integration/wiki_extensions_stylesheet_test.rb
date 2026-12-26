@@ -91,9 +91,10 @@ class WikiExtensionsStylesheetTest < Redmine::IntegrationTest
 
   private
 
-  # response body without the random names Redmine gives its forms
+  # response body without the random names Redmine gives its forms and the random
+  # CSRF token of a form that another plugin puts in the layout
   def page_body
-    response.body.gsub(/name="form-\h+"/, "")
+    response.body.gsub(/name="form-\h+"/, "").gsub(/(name="authenticity_token"[^>]* value=")[^"]*/, '\1')
   end
 
   def enable_plugin(project_id)
