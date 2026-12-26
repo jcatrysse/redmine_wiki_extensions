@@ -113,6 +113,14 @@ e2e_page(project, 'Tag_index', <<~TEXT, admin)
   {{taggedpages(approved, alpha, project=e2e-project, operator=AND)}}
 TEXT
 
+# Version 3 has the macros, version 4 is the current one; Tagged one has one version
+unless project.wiki.find_page("Old_links")
+  macros = %w[recent popularity taggedpages(approved) new_page].map { |macro| "{{#{macro}}}" }
+  macros << "{{wiki(e2e-project, Tagged_one, wiki link)}}"
+  [ "one", "two", macros.join("\n\n"), "four" ].each { |text| e2e_page(project, "Old_links", text, admin) }
+  WikiExtensionsCount.countup(one.id)
+end
+
 e2e_page(project, 'Vote', "# Vote\n\n{{vote(like, I like it)}}\n\nResult: {{show_vote(like)}}\n", admin)
 e2e_page(project, 'Emoticons', "# Emoticons\n\nSmile :) sad :( tongue :P grin :D wink ;) check (/) cross (x) warning (!) end\n", admin)
 e2e_page(project, 'Header', "Project header from the Header page", admin)

@@ -67,7 +67,7 @@ module WikiExtensionsCountMacro
         page = WikiPage.where(id: value[0]).first
         next unless page
         o << "<li>"
-        o << link_to(page.pretty_title, controller: "wiki", action: "show", project_id: page.project, id: page.title)
+        o << link_to(page.pretty_title, controller: "wiki", action: "show", project_id: page.project, id: page.title, version: nil)
         o << "(#{value[1]})"
         o << "</li>"
         cnt = cnt + 1

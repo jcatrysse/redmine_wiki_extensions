@@ -122,6 +122,7 @@ only), reporter (no plugin permissions), outsider (no membership), anonymous.
 | `{{vote}}`, `{{show_vote}}` | Vote page | vote.mjs | vote-voted, -voted-once, -reporter-voted, -vote-get-404, -outsider |
 | `{{new}}`, `{{project}}`, `{{wiki}}`, `{{twitter}}`, `{{lastupdated_at}}`, `{{lastupdated_by}}`, `{{fn}}`/`{{fnlist}}`, `{{div_start_tag}}`/`{{div_end_tag}}`, `{{count}}`/`{{show_count}}`, `{{popularity}}`, `{{recent}}`, `{{page_break}}`, `{{iframe}}`, `{{video_tag}}` | Macros page | macros.mjs | macros-all-macros, -reporter, -anonymous |
 | `{{new_page}}` | "New page" link on the Macros page | macros.mjs | macros-new-page-form, -new-page-created |
+| links to other pages on an old version of a page: `{{recent}}`, `{{popularity}}`, `{{wiki}}`, `{{taggedpages}}`, `{{new_page}}` | version 3 of the Old links page | macro_links.mjs | macro_links-old-version, -linked-page, -new-page |
 | invalid macro arguments | Errors page | macros.mjs | macros-errors |
 | footnotes of previews stay in that preview (`{{fn}}`/`{{fnlist}}` without a wiki page) | issue preview as manager, then as reporter; new wiki page preview | footnotes.mjs | footnotes-issue-preview-manager, -issue-preview-reporter, -wiki-new-page-preview |
 | macros and private projects, escaping of arguments | Leaks and Unsafe pages | macro_security.mjs | macro_security-member, -reporter-no-leak, -anonymous-no-leak, -unsafe-escaped |

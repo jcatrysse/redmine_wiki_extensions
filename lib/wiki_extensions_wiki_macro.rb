@@ -45,7 +45,7 @@ module WikiExtensionsWikiMacro
       return nil unless page.visible?
 
       o = +""
-      o << link_to(alias_name, controller: "wiki", action: "show", project_id: project, id: page_name)
+      o << link_to(alias_name, controller: "wiki", action: "show", project_id: project, id: page_name, version: nil)
       return o.html_safe
     end
   end

@@ -22,7 +22,7 @@
     if (title == null || title.length == 0) {
       return false;
     }
-    var new_page_url = '<%=url_for(:controller => 'wiki', :action => 'show', :project_id => @project, :id => 'wiki_extensions_dummy_title__')%>';
+    var new_page_url = '<%=url_for(:controller => 'wiki', :action => 'show', :project_id => @project, :id => 'wiki_extensions_dummy_title__', :version => nil)%>';
     new_page_url = new_page_url.replace('wiki_extensions_dummy_title__', encodeURIComponent(title));
     window.location.href = new_page_url;
   }
