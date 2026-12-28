@@ -12,15 +12,15 @@ jobs:
       - name: Set version
         id: version
         run: |
-          REPOSITORY=$(echo ${{ github.repository }} | sed -e "s#.*/##")
-          VERSION=$(echo ${{ github.ref }} | sed -e "s#refs/tags/##g")
+          REPOSITORY=$(echo "$GITHUB_REPOSITORY" | sed -e "s#.*/##")
+          VERSION=$(echo "$GITHUB_REF" | sed -e "s#refs/tags/##g")
           echo "version=$VERSION" >> $GITHUB_ENV
           echo "filename=$REPOSITORY-$VERSION" >> $GITHUB_ENV
           echo "plugin=$REPOSITORY" >> $GITHUB_ENV
       - uses: actions/checkout@v4
       - name: Archive
         run: |
-          cd ..; zip -r ${{ env.filename }}.zip ${{ env.plugin }}/ -x "*.git*"; mv ${{ env.filename }}.zip ${{ env.plugin }}/
+          cd ..; zip -r "$filename.zip" "$plugin/" -x "*.git*"; mv "$filename.zip" "$plugin/"
       - name: Release
         uses: softprops/action-gh-release@v1
         with:
