@@ -27,8 +27,8 @@ nl:
   wiki_page_commented_header: "Opmerking bij wikipagina \"%{page_title}\" van project \"%{project_name}\" toegevoegd door gebruiker %{author}"
   wiki_page_commented_comment_head: 'Opmerking:'
   wiki_page_commented_url: "U kunt de pagina met de opmerking bekijken via de volgende link:"
-  label_wiki_comment_added: 'Wikireactie toegevoegd'
-  label_wiki_comment_plural: 'Wikireacties'
+  label_wiki_comment_added: 'Wiki-opmerking toegevoegd'
+  label_wiki_comment_plural: 'Wiki-opmerkingen'
 
   wiki_extensions_new_wiki_page: 'Nieuwe pagina'
   field_tag_disabled: 'Tagfunctie uitschakelen'

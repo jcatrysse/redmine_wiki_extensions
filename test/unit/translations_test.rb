@@ -22,7 +22,7 @@ require File.expand_path("../test_helper", __dir__)
 # The texts of the languages that are kept complete
 class TranslationsTest < ActiveSupport::TestCase
   # Words that are not the term of Redmine, or not the term the other texts use
-  OTHER_WORDS = { "nl" => /\bje\b/i }.freeze
+  OTHER_WORDS = { "nl" => /\bje\b|reactie/i }.freeze
   LANGUAGES = %w[nl fr de es].freeze
   TEXTS = {
     "fr" => {
