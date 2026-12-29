@@ -21,6 +21,8 @@ require File.expand_path("../test_helper", __dir__)
 
 # The texts of the languages that are kept complete
 class TranslationsTest < ActiveSupport::TestCase
+  # Words that are not the term of Redmine, or not the term the other texts use
+  OTHER_WORDS = { "nl" => /\bje\b/i }.freeze
   LANGUAGES = %w[nl fr de es].freeze
   TEXTS = {
     "fr" => {
@@ -52,7 +54,13 @@ class TranslationsTest < ActiveSupport::TestCase
   end
 
   def test_the_module_and_its_permissions_have_a_text
-    assert_empty %w[project_module_wiki_extensions] - texts('en').keys
+    assert_empty %w[project_module_wiki_extensions] - texts("en").keys
+  end
+
+  OTHER_WORDS.each do |locale, words|
+    define_method("test_#{locale}_uses_one_word_for_every_term") do
+      assert_empty(texts(locale).select { |_, text| text.match?(words) })
+    end
   end
 
   private
@@ -70,7 +78,7 @@ class TranslationsTest < ActiveSupport::TestCase
 
   def flatten(tree, prefix = nil)
     tree.each_with_object({}) do |(key, value), all|
-      path = [prefix, key].compact.join(".")
+      path = [ prefix, key ].compact.join(".")
       value.is_a?(Hash) ? all.merge!(flatten(value, path)) : all[path] = value.to_s
     end
   end
