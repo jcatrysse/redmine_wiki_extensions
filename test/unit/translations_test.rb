@@ -22,6 +22,29 @@ require File.expand_path("../test_helper", __dir__)
 # The texts of the languages that are kept complete
 class TranslationsTest < ActiveSupport::TestCase
   LANGUAGES = %w[nl fr de es].freeze
+  TEXTS = {
+    "fr" => {
+      "permission_add_wiki_comment" => "Ajouter des commentaires au wiki",
+      "permission_delete_wiki_comments" => "Supprimer les commentaires du wiki",
+      "permission_edit_wiki_comments" => "Modifier les commentaires du wiki",
+      "permission_wiki_extensions_settings" => "Gérer les extensions du wiki"
+    },
+    "de" => {
+      "wiki_extensions_vote" => "abstimmen"
+    },
+    "es" => {
+      "permission_add_wiki_comment" => "Añadir comentarios a la wiki",
+      "permission_delete_wiki_comments" => "Borrar comentarios de la wiki",
+      "permission_edit_wiki_comments" => "Editar comentarios de la wiki",
+      "permission_wiki_extensions_settings" => "Administrar las extensiones de la wiki"
+    }
+  }.freeze
+
+  TEXTS.each do |locale, texts|
+    define_method("test_#{locale}_texts_are_translated") do
+      texts.each { |key, text| assert_equal text, ::I18n.t(key, locale: locale), key }
+    end
+  end
 
   def test_the_languages_have_every_english_text_with_its_interpolations
     wrong = LANGUAGES.index_with { |locale| differences(texts("en"), texts(locale)) }

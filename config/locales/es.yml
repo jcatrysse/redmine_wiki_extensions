@@ -5,14 +5,14 @@ es:
   wiki_extensions: Extensiones de la Wiki
   label_wikiextensions_tab: Pestaña
   wiki_extensions_add_tab: "Añadir pestañas al menú del proyecto."
-  permission_add_wiki_comment: Add Wiki comments
-  permission_delete_wiki_comments: Delete Wiki comments
-  permission_edit_wiki_comments: Edit Wiki comments
-  permission_wiki_extensions_settings: Manage Wiki Extensions
+  permission_add_wiki_comment: Añadir comentarios a la wiki
+  permission_delete_wiki_comments: Borrar comentarios de la wiki
+  permission_edit_wiki_comments: Editar comentarios de la wiki
+  permission_wiki_extensions_settings: Administrar las extensiones de la wiki
  
-  field_auto_preview_enabled: Enable auto preview
-  field_sidebar_disabled: Disable side bar
-  wiki_extensions_vote: vote
+  field_auto_preview_enabled: Activar la previsualización automática
+  field_sidebar_disabled: Desactivar la barra lateral
+  wiki_extensions_vote: votar
 
   label_wikiextensions_tag_dropdown_options: "Opciones predeterminadas del desplegable de etiquetas"
   text_wikiextensions_tag_dropdown_options: "Una etiqueta por línea. Deje en blanco para usar los valores predeterminados del complemento."
@@ -20,11 +20,11 @@ es:
   text_wikiextensions_project_tag_dropdown_options: "Una etiqueta por línea. Deje en blanco para usar los valores predeterminados globales."
 
 
-  wiki_page_commented_header: Comment to wiki page "%{page_title}" of project "%{project_name}" added by user %{author}
-  wiki_page_commented_comment_head: 'Comment:'
-  wiki_page_commented_url: 'You can see page with comment by the following link:'
-  label_wiki_comment_added: 'Wiki comment added'
-  label_wiki_comment_plural: 'Wiki comments'
+  wiki_page_commented_header: Comentario en la página wiki "%{page_title}" del proyecto "%{project_name}" añadido por %{author}
+  wiki_page_commented_comment_head: "Comentario:"
+  wiki_page_commented_url: "Puede ver la página y el comentario en el siguiente enlace:"
+  label_wiki_comment_added: Comentario añadido a la wiki
+  label_wiki_comment_plural: Comentarios de la wiki
   
-  wiki_extensions_new_wiki_page: 'New page'
+  wiki_extensions_new_wiki_page: Página nueva
   field_tag_disabled: Desactivar la función de etiquetas

@@ -12,7 +12,7 @@ de:
   
   field_auto_preview_enabled: Automatische Vorschau aktivieren
   field_sidebar_disabled: Sidebar deaktivieren
-  wiki_extensions_vote: vote
+  wiki_extensions_vote: abstimmen
 
   label_wikiextensions_tag_dropdown_options: "Standardoptionen für Tag-Dropdown"
   text_wikiextensions_tag_dropdown_options: "Ein Tag pro Zeile. Leer lassen, um die Plugin-Standards zu verwenden."
