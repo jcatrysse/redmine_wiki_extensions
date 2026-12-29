@@ -36,6 +36,15 @@ class WikiExtensionsProjectSettingsTabTest < ActionController::TestCase
     assert_select "#tab-content-wiki_extensions textarea[name=?]", "setting[tag_dropdown_options]"
   end
 
+  def test_the_tag_options_have_one_label_in_the_language_of_the_user
+    @role.add_permission!(:wiki_extensions_settings)
+    User.find(2).update!(language: "nl")
+    @request.session[:user_id] = 2
+    get :settings, params: { id: 1 }
+    assert_select "label[for=setting_tag_dropdown_options]", text: "Projectopties voor tagkeuzelijst", count: 1
+    assert_select "#wiki_extensions_settings", text: /Tag dropdown options/, count: 0
+  end
+
   def test_tab_hidden_without_permission
     @role.remove_permission!(:wiki_extensions_settings)
     @request.session[:user_id] = 2
