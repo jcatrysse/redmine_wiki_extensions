@@ -9,6 +9,10 @@ de:
   permission_delete_wiki_comments: Wiki-Kommentare löschen
   permission_edit_wiki_comments: Wiki-Kommentare bearbeiten
   permission_wiki_extensions_settings: Wiki-Extensions verwalten
+  permission_view_wiki_comment: Wiki-Kommentare ansehen
+  permission_show_wiki_tags: Wiki-Tags ansehen
+  permission_show_wiki_extension_tabs: Menüpunkte der Wiki-Extensions ansehen
+  permission_wiki_extensions_vote: Über Wiki-Seiten abstimmen
   
   field_auto_preview_enabled: Automatische Vorschau aktivieren
   field_sidebar_disabled: Sidebar deaktivieren

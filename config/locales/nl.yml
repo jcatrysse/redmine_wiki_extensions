@@ -9,6 +9,10 @@ nl:
   permission_delete_wiki_comments: Wiki-opmerkingen verwijderen
   permission_edit_wiki_comments: Wiki-opmerkingen bewerken
   permission_wiki_extensions_settings: Wiki-extensies beheren
+  permission_view_wiki_comment: Wiki-opmerkingen bekijken
+  permission_show_wiki_tags: Wiki-tags bekijken
+  permission_show_wiki_extension_tabs: Tabbladen van Wiki-extensies bekijken
+  permission_wiki_extensions_vote: Stemmen op wikipagina's
 
   field_auto_preview_enabled: Automatische preview inschakelen
   field_sidebar_disabled: Zijbalk uitschakelen

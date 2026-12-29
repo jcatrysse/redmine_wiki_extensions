@@ -54,7 +54,9 @@ class TranslationsTest < ActiveSupport::TestCase
   end
 
   def test_the_module_and_its_permissions_have_a_text
-    assert_empty %w[project_module_wiki_extensions] - texts("en").keys
+    permissions = Redmine::AccessControl.permissions.select { |permission| permission.project_module == :wiki_extensions }
+    keys = permissions.map { |permission| "permission_#{permission.name}" } + %w[project_module_wiki_extensions]
+    assert_empty keys - texts("en").keys
   end
 
   OTHER_WORDS.each do |locale, words|

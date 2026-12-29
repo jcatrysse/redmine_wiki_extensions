@@ -9,6 +9,10 @@ fr:
   permission_delete_wiki_comments: Supprimer les commentaires du wiki
   permission_edit_wiki_comments: Modifier les commentaires du wiki
   permission_wiki_extensions_settings: Gérer les extensions du wiki
+  permission_view_wiki_comment: Voir les commentaires du wiki
+  permission_show_wiki_tags: Voir les tags du wiki
+  permission_show_wiki_extension_tabs: Voir les onglets des extensions du wiki
+  permission_wiki_extensions_vote: Voter sur les pages du wiki
 
   field_auto_preview_enabled: Activer la prévisualisation automatique
   field_sidebar_disabled: Désactiver la barre latérale
