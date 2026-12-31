@@ -23,6 +23,9 @@ es:
   text_wikiextensions_tag_dropdown_options: "Una etiqueta por línea. Deje en blanco para usar los valores predeterminados del complemento."
   label_wikiextensions_project_tag_dropdown_options: "Opciones del desplegable de etiquetas del proyecto"
   text_wikiextensions_project_tag_dropdown_options: "Una etiqueta por línea. Deje en blanco para usar los valores predeterminados globales."
+  label_wikiextensions_iframe_hosts: "Hosts permitidos para la macro iframe"
+  text_wikiextensions_iframe_hosts: "Un host por línea, por ejemplo www.example.com. Indique cada subdominio. Deje en blanco para permitir todos los hosts."
+  error_wikiextensions_address_not_allowed: "la dirección no está permitida"
 
 
   wiki_page_commented_header: Comentario en la página wiki "%{page_title}" del proyecto "%{project_name}" añadido por %{author}

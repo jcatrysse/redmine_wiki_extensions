@@ -88,4 +88,10 @@ class WikiExtensionsMacroSecurityTest < ActionController::TestCase
     assert_select "iframe[src=?]", "https://example.com/x"
     assert_select "iframe[onload]", 0
   end
+
+  def test_video_tag_plays_an_attachment
+    attachment = Attachment.create!(container: @page, file: mock_file_with_options(original_filename: "a.mp4"), author_id: 1)
+    show("{{video_tag(#{attachment.id}, 320, 240, controls muted)}}", 1)
+    assert_select "video[controls][muted][width=?][height=?][src=?]", "320", "240", "/attachments/download/#{attachment.id}/a.mp4"
+  end
 end
