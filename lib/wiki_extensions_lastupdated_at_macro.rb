@@ -35,6 +35,7 @@ module WikiExtensionsLastupdatedAtMacro
         wiki = Wiki.find_by_project_id(project.id)
         return nil unless wiki
         page = wiki.find_page(page_name)
+        return nil unless page && page.visible?
       end
       
       return nil unless page

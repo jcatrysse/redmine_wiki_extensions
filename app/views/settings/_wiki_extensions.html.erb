@@ -17,3 +17,10 @@
   <br/>
   <em><%= l(:text_wikiextensions_iframe_hosts) %></em>
 </p>
+<p>
+  <%= content_tag(:label, l(:label_wikiextensions_iframe_sandbox), :for => 'settings_iframe_sandbox') %><br/>
+  <%= hidden_field_tag 'settings[iframe_sandbox]', '0', :id => nil %>
+  <%= check_box_tag 'settings[iframe_sandbox]', '1', WikiExtensionsUtil.iframe_sandbox? %>
+  <br/>
+  <em><%= l(:text_wikiextensions_iframe_sandbox) %></em>
+</p>

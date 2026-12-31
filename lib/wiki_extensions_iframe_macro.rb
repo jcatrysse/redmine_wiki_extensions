@@ -32,8 +32,8 @@ module WikiExtensionsIframeMacro
       raise l(:error_wikiextensions_address_not_allowed) unless url && WikiExtensionsUtil.iframe_address?(url)
 
       content_tag(:iframe, "", src: url.gsub("&#38;", "&"), style: "border: 0", width: width, height: height,
-                               frameborder: 0, scrolling: scrolling, referrerpolicy: "no-referrer",
-                               sandbox: "allow-scripts allow-same-origin allow-popups allow-forms")
+                               frameborder: 0, scrolling: scrolling, referrerpolicy: "strict-origin-when-cross-origin",
+                               sandbox: ("allow-scripts allow-same-origin allow-popups allow-forms" if WikiExtensionsUtil.iframe_sandbox?))
     end
   end
 end
