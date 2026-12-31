@@ -25,6 +25,8 @@ de:
   text_wikiextensions_project_tag_dropdown_options: "Ein Tag pro Zeile. Leer lassen, um die globalen Standards zu verwenden."
   label_wikiextensions_iframe_hosts: "Erlaubte Hosts für das iframe-Makro"
   text_wikiextensions_iframe_hosts: "Ein Host pro Zeile, zum Beispiel www.example.com. Jede Subdomain angeben. Leer lassen, um alle Hosts zu erlauben."
+  label_wikiextensions_iframe_sandbox: "Iframes in einer Sandbox"
+  text_wikiextensions_iframe_sandbox: "Die Seite im Iframe kann die Redmine-Seite nicht ersetzen. Chrome zeigt dann kein PDF in einem Iframe an."
   error_wikiextensions_address_not_allowed: "die Adresse ist nicht erlaubt"
 
   

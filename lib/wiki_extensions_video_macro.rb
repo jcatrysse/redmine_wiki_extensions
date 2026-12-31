@@ -21,12 +21,14 @@ module WikiExtensionsVideoMacro
          "with the video html tag \n\n" +
          " {{video_tag(source)}}" + "\n" +
          " {{video_tag(source, [width, height])}}" + "\n" +
-         " {{video_tag(source, [width, height, controls autoplay muted loop playsinline])}}\n\n" +
+         " {{video_tag(source, [width, height, controls autoplay muted loop playsinline preload=none poster=..])}}\n\n" +
          "   Parameters:\n" +
          "     source string: id of attachment or http link (required)\n" +
          "     width int: sets the widht dimensions of the video player\n" +
          "     height int: sets the height dimensions\n" +
-         "     parm string: any of controls, autoplay, muted, loop and playsinline, controls is set by default\n\n" +
+         "     parm string: any of controls, autoplay, muted, loop and playsinline,\n" +
+         "       preload=none, preload=metadata or preload=auto, and poster= with an http link or a path to an image;\n" +
+         "       controls is set by default\n\n" +
          "   Examples:\n" +
          "      {{video_tag(20)}}\n" +
          "      ...video empeded tag to the attachment nr 20 with a control pannel, max dimensions widht/resolution \n" +
@@ -36,13 +38,19 @@ module WikiExtensionsVideoMacro
       return nil if args.empty?
 
       attachment = Attachment.find_by(id: args[0].strip)
-      source = !attachment ? args[0].strip : url_for(controller: "attachments", action: "download", id: attachment.id, filename: attachment.filename)
+      source = !attachment&.visible? ? args[0].strip : url_for(controller: "attachments", action: "download", id: attachment.id, filename: attachment.filename)
       raise l(:error_wikiextensions_address_not_allowed) unless WikiExtensionsUtil.web_address?(source)
 
-      options = args.length >= 4 ? args[3].downcase.split.map { |option| option.split("=").first } : %w[controls]
-      options &= %w[autoplay loop muted controls playsinline]
+      options = (args[3] || "controls").split.to_h do |option|
+        name, value = option.split("=", 2)
+        [ name.downcase, value.to_s.sub(/\A(["'])(.*)\1\z/, '\2') ]
+      end
+      attributes = { src: source, width: args[1]&.strip, height: args[2]&.strip }
+      attributes.merge!((options.keys & %w[autoplay loop muted controls playsinline]).index_with(true))
+      attributes[:preload] = options["preload"] if %w[none metadata auto].include?(options["preload"])
+      attributes[:poster] = options["poster"] if options["poster"].present? && WikiExtensionsUtil.web_address?(options["poster"])
 
-      content_tag(:video, "", { src: source, width: args[1]&.strip, height: args[2]&.strip }.merge(options.index_with(true)))
+      content_tag(:video, "", attributes)
     end
   end
 end

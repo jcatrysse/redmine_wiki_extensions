@@ -25,6 +25,8 @@ fr:
   text_wikiextensions_project_tag_dropdown_options: "Un tag par ligne. Laissez vide pour utiliser les valeurs par défaut globales."
   label_wikiextensions_iframe_hosts: "Hôtes autorisés pour la macro iframe"
   text_wikiextensions_iframe_hosts: "Un hôte par ligne, par exemple www.example.com. Indiquez chaque sous-domaine. Laissez vide pour autoriser tous les hôtes."
+  label_wikiextensions_iframe_sandbox: "Iframes dans un bac à sable"
+  text_wikiextensions_iframe_sandbox: "La page dans l'iframe ne peut pas remplacer la page Redmine. Chrome n'affiche alors aucun PDF dans un iframe."
   error_wikiextensions_address_not_allowed: "l'adresse n'est pas autorisée"
 
 

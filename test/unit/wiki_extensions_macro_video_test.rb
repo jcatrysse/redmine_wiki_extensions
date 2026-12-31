@@ -37,11 +37,27 @@ class WikiExtensionsMacroVideoTest < ActiveSupport::TestCase
   end
 
   def test_video_tag_takes_only_the_known_options
-    video = video_tag("https://example.com/a.mp4, 320, 240, LOOP playsinline muted=muted title=x data-a=b preload='none'")
+    video = video_tag("https://example.com/a.mp4, 320, 240, LOOP playsinline muted=muted title=x data-a=b")
     assert_equal %w[height loop muted playsinline src width], video.attributes.keys.sort
 
     assert_equal %w[controls src], video_tag("https://example.com/a.mp4").attributes.keys.sort
     assert_equal %w[controls height src width], video_tag("https://example.com/a.mp4, 320, 240").attributes.keys.sort
+  end
+
+  def test_video_tag_takes_preload
+    assert_equal "none", video_tag("https://example.com/a.mp4, 320, 240, controls preload='none'")["preload"]
+    assert_equal "metadata", video_tag("https://example.com/a.mp4, 320, 240, controls preload=metadata")["preload"]
+    assert_nil video_tag("https://example.com/a.mp4, 320, 240, controls preload=other")["preload"]
+  end
+
+  def test_video_tag_takes_the_address_of_a_poster
+    [ "https://example.com/A.png?b=1", "/images/A.png", "/images/it's.png" ].each do |address|
+      assert_equal address, video_tag("https://example.com/a.mp4, 320, 240, controls poster='#{address}'")["poster"]
+    end
+    [ "javascript:void(0)", "data:image/png;base64,AAAA", "" ].each do |address|
+      video = video_tag("https://example.com/a.mp4, 320, 240, controls poster=#{address}")
+      assert_equal %w[controls height src width], video.attributes.keys.sort, address
+    end
   end
 
   def test_video_tag_keeps_a_quote_inside_its_attribute

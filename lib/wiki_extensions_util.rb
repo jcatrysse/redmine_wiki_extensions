@@ -80,6 +80,12 @@ class WikiExtensionsUtil
     false
   end
 
+  # Whether the iframe macro shows its page in a sandbox, by the plugin settings.
+  # @return [Boolean]
+  def WikiExtensionsUtil.iframe_sandbox?
+    Setting.plugin_redmine_wiki_extensions["iframe_sandbox"].to_s == "1"
+  end
+
   private
 
   # Splits a newline separated list into stripped, non-blank options.

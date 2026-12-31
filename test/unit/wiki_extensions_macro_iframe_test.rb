@@ -29,10 +29,17 @@ class WikiExtensionsMacroIframeTest < ActiveSupport::TestCase
     assert_equal %w[100% 400pt auto], attributes(iframe("http://example.com")).values_at("width", "height", "scrolling")
   end
 
-  def test_iframe_is_limited_in_what_it_may_do
-    frame = iframe("https://example.com")
-    assert_equal "allow-scripts allow-same-origin allow-popups allow-forms", frame["sandbox"]
-    assert_equal "no-referrer", frame["referrerpolicy"]
+  def test_iframe_sends_other_hosts_no_more_than_the_origin
+    assert_equal "strict-origin-when-cross-origin", iframe("https://example.com")["referrerpolicy"]
+  end
+
+  def test_iframe_has_a_sandbox_only_when_the_settings_ask_for_one
+    [ nil, "0" ].each do |value|
+      with_settings(plugin_redmine_wiki_extensions: { "iframe_sandbox" => value }) { assert_nil iframe("https://example.com")["sandbox"] }
+    end
+    with_settings(plugin_redmine_wiki_extensions: { "iframe_sandbox" => "1" }) do
+      assert_equal "allow-scripts allow-same-origin allow-popups allow-forms", iframe("https://example.com")["sandbox"]
+    end
   end
 
   def test_iframe_refuses_an_address_of_another_kind

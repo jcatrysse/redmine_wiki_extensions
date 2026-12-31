@@ -25,6 +25,8 @@ en:
   text_wikiextensions_project_tag_dropdown_options: "One tag per line. Leave blank to use the global defaults."
   label_wikiextensions_iframe_hosts: "Allowed hosts for the iframe macro"
   text_wikiextensions_iframe_hosts: "One host per line, for example www.example.com. List every subdomain. Leave blank to allow all hosts."
+  label_wikiextensions_iframe_sandbox: "Iframes in a sandbox"
+  text_wikiextensions_iframe_sandbox: "The page in the iframe cannot replace the Redmine page. Chrome then shows no PDF in an iframe."
   error_wikiextensions_address_not_allowed: "the address is not allowed"
 
   # Wiki comments notification

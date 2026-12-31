@@ -94,4 +94,14 @@ class WikiExtensionsMacroSecurityTest < ActionController::TestCase
     show("{{video_tag(#{attachment.id}, 320, 240, controls muted)}}", 1)
     assert_select "video[controls][muted][width=?][height=?][src=?]", "320", "240", "/attachments/download/#{attachment.id}/a.mp4"
   end
+
+  def test_video_tag_hides_an_invisible_attachment
+    attachment = Attachment.create!(container: @secret, file: mock_file_with_options(original_filename: "confidential.mp4"), author_id: 1)
+    show("{{video_tag(#{attachment.id})}}", 3)
+    assert_not_includes response.body, "confidential"
+    assert_select "video[controls][src=?]", attachment.id.to_s
+
+    show("{{video_tag(#{attachment.id})}}", 1)
+    assert_select "video[src=?]", "/attachments/download/#{attachment.id}/confidential.mp4"
+  end
 end
