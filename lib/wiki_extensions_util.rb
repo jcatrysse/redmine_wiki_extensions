@@ -50,6 +50,27 @@ class WikiExtensionsUtil
     [''] + WikiExtensionsUtil.tag_dropdown_options(project)
   end
 
+  # Whether an address is http, https or, without a scheme, a path.
+  # @param address [String]
+  # @return [Boolean]
+  def WikiExtensionsUtil.web_address?(address)
+    scheme = address[/\A([^\/?#:]*):/, 1]
+    scheme.nil? || %w[http https].include?(scheme.downcase)
+  end
+
+  # Whether the iframe macro may show an address: http or https, on a host of
+  # the plugin settings when these list any.
+  # @param address [String]
+  # @return [Boolean]
+  def WikiExtensionsUtil.iframe_address?(address)
+    return false unless address.match?(/\Ahttps?:/i)
+
+    hosts = WikiExtensionsUtil.parse_tag_dropdown_options(Setting.plugin_redmine_wiki_extensions["iframe_hosts"])
+    hosts.empty? || hosts.map(&:downcase).include?(URI.parse(address).host.to_s.downcase)
+  rescue URI::InvalidURIError
+    false
+  end
+
   private
 
   def WikiExtensionsUtil.parse_tag_dropdown_options(raw_options)

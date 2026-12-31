@@ -18,6 +18,9 @@ nl:
   text_wikiextensions_tag_dropdown_options: "Eén tag per regel. Laat leeg om de plug-in-standaard te gebruiken."
   label_wikiextensions_project_tag_dropdown_options: "Projectopties voor tagkeuzelijst"
   text_wikiextensions_project_tag_dropdown_options: "Eén tag per regel. Laat leeg om de globale standaard te gebruiken."
+  label_wikiextensions_iframe_hosts: "Toegelaten hosts voor de iframe-macro"
+  text_wikiextensions_iframe_hosts: "Eén host per regel, bijvoorbeeld www.example.com. Vermeld elk subdomein. Laat leeg om alle hosts toe te laten."
+  error_wikiextensions_address_not_allowed: "het adres is niet toegelaten"
 
   # Wiki comments notification
   wiki_page_commented_header: "Opmerking bij wikipagina \"%{page_title}\" van project \"%{project_name}\" toegevoegd door gebruiker %{author}"

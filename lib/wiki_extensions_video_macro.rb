@@ -21,12 +21,12 @@ module WikiExtensionsVideoMacro
          "with the video html tag \n\n" +
          " {{video_tag(source)}}" + "\n" +
          " {{video_tag(source, [width, height])}}" + "\n" +
-         " {{video_tag(source, [width, height, controls autoplay muted loop preload='none' poster='..'])}}\n\n" +
+         " {{video_tag(source, [width, height, controls autoplay muted loop playsinline])}}\n\n" +
          "   Parameters:\n" +
          "     source string: id of attachment or http link (required)\n" +
          "     width int: sets the widht dimensions of the video player\n" +
          "     height int: sets the height dimensions\n" +
-         "     parm string: all the different kind of parameters controls are set by default\n\n" +
+         "     parm string: any of controls, autoplay, muted, loop and playsinline, controls is set by default\n\n" +
          "   Examples:\n" +
          "      {{video_tag(20)}}\n" +
          "      ...video empeded tag to the attachment nr 20 with a control pannel, max dimensions widht/resolution \n" +
@@ -35,17 +35,14 @@ module WikiExtensionsVideoMacro
     macro :video_tag do |obj, args|
       return nil if args.empty?
 
-      attachment = Attachment.find_by(id: h(args[0].strip))
-      attachment_path = !attachment ? h(args[0].strip) : url_for(controller: 'attachments', action: 'download', id: attachment.id, filename: attachment.filename)
+      attachment = Attachment.find_by(id: args[0].strip)
+      source = !attachment ? args[0].strip : url_for(controller: "attachments", action: "download", id: attachment.id, filename: attachment.filename)
+      raise l(:error_wikiextensions_address_not_allowed) unless WikiExtensionsUtil.web_address?(source)
 
-      # video html tag
-      o = '<video src="' + attachment_path + '"'
-      o += ' width="' + h(args[1].strip) + '"' if args.length >= 2
-      o += ' height="' + h(args[2].strip) + '"' if args.length >= 3
-      o += args.length >= 3 ? ' ' + h(args[3].strip) : ' controls'
-      o += '>'
+      options = args.length >= 4 ? args[3].downcase.split.map { |option| option.split("=").first } : %w[controls]
+      options &= %w[autoplay loop muted controls playsinline]
 
-      o.html_safe
+      content_tag(:video, "", { src: source, width: args[1]&.strip, height: args[2]&.strip }.merge(options.index_with(true)))
     end
   end
 end

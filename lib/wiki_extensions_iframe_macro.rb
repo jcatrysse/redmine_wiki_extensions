@@ -29,12 +29,11 @@ module WikiExtensionsIframeMacro
       scrolling = 'auto'
       scrolling = args[3].strip if args.length > 3
       url = /([a-zA-Z0-9]+:\/\/[-a-zA-Z0-9\.\?\&=\+@:_~\#\%\/\;]+)/.match(args[0]).to_a[1]
-      url = url.gsub(/\&#38;/,"&")
-      o = ''
-      o << '<iframe src="' + url + '" style="border: 0" width="' + width +
-        '" height="' + height + '" frameborder="0" scrolling="' + scrolling + '"></iframe>'
+      raise l(:error_wikiextensions_address_not_allowed) unless url && WikiExtensionsUtil.iframe_address?(url)
 
-      return o.html_safe
+      content_tag(:iframe, "", src: url.gsub("&#38;", "&"), style: "border: 0", width: width, height: height,
+                               frameborder: 0, scrolling: scrolling, referrerpolicy: "no-referrer",
+                               sandbox: "allow-scripts allow-same-origin allow-popups allow-forms")
     end
   end
 end

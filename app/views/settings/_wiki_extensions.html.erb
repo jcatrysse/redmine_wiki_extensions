@@ -8,3 +8,12 @@
   <br/>
   <em><%= l(:text_wikiextensions_tag_dropdown_options) %></em>
 </p>
+<p>
+  <%= content_tag(:label, l(:label_wikiextensions_iframe_hosts), :for => 'settings_iframe_hosts') %><br/>
+  <%= text_area_tag 'settings[iframe_hosts]',
+                    Setting.plugin_redmine_wiki_extensions['iframe_hosts'],
+                    :rows => 6,
+                    :cols => 60 %>
+  <br/>
+  <em><%= l(:text_wikiextensions_iframe_hosts) %></em>
+</p>

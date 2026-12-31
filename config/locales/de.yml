@@ -18,6 +18,9 @@ de:
   text_wikiextensions_tag_dropdown_options: "Ein Tag pro Zeile. Leer lassen, um die Plugin-Standards zu verwenden."
   label_wikiextensions_project_tag_dropdown_options: "Projekt-Tag-Dropdown-Optionen"
   text_wikiextensions_project_tag_dropdown_options: "Ein Tag pro Zeile. Leer lassen, um die globalen Standards zu verwenden."
+  label_wikiextensions_iframe_hosts: "Erlaubte Hosts für das iframe-Makro"
+  text_wikiextensions_iframe_hosts: "Ein Host pro Zeile, zum Beispiel www.example.com. Jede Subdomain angeben. Leer lassen, um alle Hosts zu erlauben."
+  error_wikiextensions_address_not_allowed: "die Adresse ist nicht erlaubt"
 
   
   wiki_page_commented_header: Kommentar zur Wiki-Seite "%{page_title}" des Projektes "%{project_name}" hinzugefügt von %{author}

@@ -18,6 +18,9 @@ fr:
   text_wikiextensions_tag_dropdown_options: "Un tag par ligne. Laissez vide pour utiliser les valeurs par défaut du plugin."
   label_wikiextensions_project_tag_dropdown_options: "Options du menu déroulant des tags du projet"
   text_wikiextensions_project_tag_dropdown_options: "Un tag par ligne. Laissez vide pour utiliser les valeurs par défaut globales."
+  label_wikiextensions_iframe_hosts: "Hôtes autorisés pour la macro iframe"
+  text_wikiextensions_iframe_hosts: "Un hôte par ligne, par exemple www.example.com. Indiquez chaque sous-domaine. Laissez vide pour autoriser tous les hôtes."
+  error_wikiextensions_address_not_allowed: "l'adresse n'est pas autorisée"
 
 
   wiki_page_commented_header: Comment to wiki page "%{page_title}" of project "%{project_name}" added by user %{author}
