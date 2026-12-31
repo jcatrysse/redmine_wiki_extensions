@@ -1,6 +1,7 @@
 # German strings go
 de:
   label_wikiextensions_tags: Tags
+  text_wikiextensions_tags_info: "Wählen Sie das erste Tag aus der Liste und geben Sie in jedes andere Feld ein Tag ein. Das Pluszeichen zeigt weitere Felder."
   label_wikiextensions_new: Neu
   wiki_extensions: Wiki-Erweiterungen
   label_wikiextensions_tab: Menüpunkt

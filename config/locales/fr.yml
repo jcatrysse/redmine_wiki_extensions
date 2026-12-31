@@ -1,6 +1,7 @@
 # French strings go
 fr:
   label_wikiextensions_tags: Tags
+  text_wikiextensions_tags_info: "Choisissez le premier tag dans la liste, saisissez un tag dans chacun des autres champs. Le signe plus affiche plus de champs."
   label_wikiextensions_new: Nouveau
   wiki_extensions: Extensions du Wiki
   label_wikiextensions_tab: Onglet

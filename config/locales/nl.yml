@@ -1,6 +1,7 @@
 # Dutch strings go
 nl:
   label_wikiextensions_tags: Tags
+  text_wikiextensions_tags_info: "Kies de eerste tag uit de lijst, typ in elk ander veld één tag. Het plusteken toont meer velden."
   label_wikiextensions_new: Nieuw
   wiki_extensions: Wiki-extensies
   label_wikiextensions_tab: Tab

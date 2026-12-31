@@ -1,6 +1,7 @@
 # English strings go
 en:
   label_wikiextensions_tags: Tags
+  text_wikiextensions_tags_info: "Pick the first tag from the list, type one tag in each of the other fields. The plus sign shows more fields."
   label_wikiextensions_new: New
   wiki_extensions: Wiki Extensions
   label_wikiextensions_tab: Tab

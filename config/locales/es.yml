@@ -1,6 +1,7 @@
 # Spanish strings go
 es:
   label_wikiextensions_tags: Etiquetas
+  text_wikiextensions_tags_info: "Elija la primera etiqueta de la lista y escriba una etiqueta en cada uno de los demás campos. El signo más muestra más campos."
   label_wikiextensions_new: Nueva
   wiki_extensions: Extensiones de la Wiki
   label_wikiextensions_tab: Pestaña

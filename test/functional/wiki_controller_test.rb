@@ -273,6 +273,14 @@ class WikiControllerTest < ActionController::TestCase
     assert_select "input[name=?][value=?]", "extension[tags][1]", "approved"
   end
 
+  def test_edit_explains_the_tag_fields
+    User.find(1).update!(language: "nl")
+    @request.session[:user_id] = 1
+    get :edit, params: { project_id: 1, id: @page_name }
+    assert_response :success
+    assert_select "#wiki_extensions_tag_form em.info", text: /\AKies de eerste tag uit de lijst/
+  end
+
   def test_edit_escapes_tag_names_in_the_tag_fields
     page = @wiki.find_page(@page_name)
     page.set_tags("0" => "a", "1" => 'b" onfocus="alert(1)')
