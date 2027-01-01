@@ -50,6 +50,14 @@ class EmoticonsTest < ActiveSupport::TestCase
       assert_include "hallo \u2192 wereld, \u00e0 \u00eb", html
     end
 
+    should "look up the image of the emoticons in the text only" do
+      %w[textile common_mark].each do |format|
+        WikiExtensionsFormatterPatch::WikiExtentionEmoticonPath.any_instance
+          .expects(:get_emoticon_path).with("smile.png").once.returns("/smile.png")
+        assert_include '<img src="/smile.png" alt=":)">', Redmine::WikiFormatting.to_html(format, "Smile :) here")
+      end
+    end
+
     should "leave text without a following space alone" do
       html = Redmine::WikiFormatting.to_html("common_mark", "a:)b and :(c")
       assert_not_include "<img", html

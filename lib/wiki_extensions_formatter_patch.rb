@@ -26,6 +26,8 @@ module WikiExtensionsFormatterPatch
 
     @emoticons = WikiExtensionsEmoticons::Emoticons.new
     @emoticons.emoticons.each { |emoticon|
+      next unless text.include?(emoticon["emoticon"])
+
       src = emoticon_path.get_emoticon_path(emoticon["image"])
       text.gsub!(Regexp.new("#{Regexp.escape(emoticon["emoticon"])}(\\s|<br/>|</p>)"),
                  "<img src=\"#{src}\" alt=\"#{emoticon["emoticon"]}\">\\1")
@@ -71,6 +73,8 @@ begin
       html = super
       emoticon_path = WikiExtensionsFormatterPatch::WikiExtentionEmoticonPath.new
       WikiExtensionsEmoticons::Emoticons.new.emoticons.each do |emoticon|
+        next unless html.include?(emoticon["emoticon"])
+
         src = emoticon_path.get_emoticon_path(emoticon["image"])
         html = html.gsub(
           Regexp.new("#{Regexp.escape(emoticon["emoticon"])}(\\s|<br\\s*/?>|</p>)"),
